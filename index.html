@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>STEM Notes App</title>
+  <link rel="stylesheet" href="node_modules/katex/dist/katex.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #1e1e1e;
+      color: #d4d4d4;
+    }
+
+    .header {
+      background: #252526;
+      padding: 12px 20px;
+      border-bottom: 1px solid #3e3e42;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header h1 {
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: #858585;
+    }
+
+    .editor-container {
+      flex: 1;
+      padding: 20px;
+      overflow: auto;
+    }
+
+    #editor {
+      width: 100%;
+      height: 100%;
+      background: #1e1e1e;
+      color: #d4d4d4;
+      border: 1px solid #3e3e42;
+      border-radius: 4px;
+      padding: 20px;
+      font-size: 16px;
+      line-height: 1.8;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    #editor:focus {
+      outline: none;
+      border-color: #007acc;
+    }
+
+    #editor:empty:before {
+      content: attr(data-placeholder);
+      color: #858585;
+    }
+
+    /* LaTeX rendering styles */
+    .katex {
+      font-size: 1.1em;
+    }
+
+    .katex-display {
+      margin: 1em 0;
+    }
+
+    .status {
+      background: #007acc;
+      color: white;
+      padding: 8px 16px;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      border-radius: 4px;
+      font-size: 14px;
+      display: none;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateY(100px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .status.error {
+      background: #f44336;
+    }
+
+    .status.success {
+      background: #4caf50;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>STEM Notes App - MVP</h1>
+    <div class="hint">Press <strong>Ctrl+Shift+F</strong> (or <strong>Cmd+Shift+F</strong> on Mac) to format math</div>
+  </div>
+
+  <div class="editor-container">
+    <div id="editor" contenteditable="true" data-placeholder="Type your notes here...
+
+Example: Type 'sqrt(x) + x2' and press Ctrl+Shift+F to format it with AI!"></div>
+  </div>
+
+  <div id="status" class="status"></div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
